@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://3qxhsqkkaglx"]
+
+[ext_resource type="Texture2D" uid="uid://cxfikdbtkei5" path="res://red.png" id="1_66qiw"]
+[ext_resource type="Script" uid="uid://dgtclo7sajdrt" path="res://hurt.gd" id="2_nv4ma"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nv4ma"]
+size = Vector2(228, 226)
+
+[node name="Sprite2D" type="Sprite2D"]
+texture = ExtResource("1_66qiw")
+script = ExtResource("2_nv4ma")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_nv4ma")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
